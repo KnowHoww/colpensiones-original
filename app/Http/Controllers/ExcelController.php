@@ -199,7 +199,7 @@ class ExcelController extends Controller
         // Simulando la obtención de datos desde la base de datos
         return [
             ['Detalle de Riesgo' => '(Convi.) Fe de Vida Nómina de Pensionados', 'cod' => '100'],
-            ['Detalle de Riesgo' => '(Convi.) Radicación después 5 años al fallecimiento causante', 'cod' => '101'],
+            ['Detalle de Riesgo' => '(Convi.) Radicación después 1 año al fallecimiento', 'cod' => '101'],
             ['Detalle de Riesgo' => '(Convi.) Contradicción Extremos Convivencia', 'cod' => '102'],
             ['Detalle de Riesgo' => '(Convi.) Otras contradicciones  (Ej. Apellido de casado diferente, o estado civil, PQRS)', 'cod' => '103'],
             ['Detalle de Riesgo' => '(Convi.) Sociedad Conyugal Vigente', 'cod' => '104'],
@@ -219,6 +219,8 @@ class ExcelController extends Controller
             ['Detalle de Riesgo' => '(AuxFuner.) Mas de un solicitante con mismo servicio - más de una factura', 'cod' => '118'],
             ['Detalle de Riesgo' => '(ConservaDerecho) Nómina de Pensionados', 'cod' => '119'],
             ['Detalle de Riesgo' => '(Convi.) Diferencia edad 20 años sin hijos', 'cod' => '120'],
+            ['Detalle de Riesgo' => '(ValDocum.) Grafología', 'cod' => '121'],
+            ['Detalle de Riesgo' => '(ValDocum.) Otros', 'cod' => '122'],
            
         ];
     }

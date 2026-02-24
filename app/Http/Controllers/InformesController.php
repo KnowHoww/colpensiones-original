@@ -62,13 +62,24 @@ class InformesController extends Controller
         return $data = $data->groupBy('investigaciones.id')->get();
     }
 
-    public function informeInvestigacionFiltroExcel(Request $request)
-    {
-        $fecha_actual = now()->format('Y-m-d');
-        $nombre_archivo = 'informeInvestigaciones_filtros_' . $fecha_actual . '.xlsx';
-        //return Excel::download(new \App\Exports\InformeInvestigacionesRaw($request), $nombre_archivo);
-        return Excel::download(new \App\Exports\InformeInvestigaciones($request), $nombre_archivo);
-    }
+public function informeInvestigacionFiltroExcel(Request $request)
+{
+    // Parámetros de emergencia (se mantienen igual)
+    ini_set('memory_limit', '3072M');
+    set_time_limit(2400);
+
+    $fecha = now()->format('Y-m-d_His');
+    $nombre_archivo = 'informe_investigaciones_' . $fecha . '.xlsx';
+    
+    // 1. Guardar el archivo en el disco 'public' (Se mantiene igual)
+    Excel::store(new \App\Exports\InformeInvestigaciones($request), $nombre_archivo, 'public');
+
+    // 2. MODIFICACIÓN: En lugar de retornar un JSON, retornamos la descarga directa
+    // storage_path apunta a la ubicación física en el servidor
+    $ruta_fisica = storage_path('app/public/' . $nombre_archivo);
+
+    return response()->download($ruta_fisica)->deleteFileAfterSend(true);
+}
 
     public function informeInvestigacionFiltroExcelOperaciones(Request $request)
     {
